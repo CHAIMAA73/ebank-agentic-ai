@@ -1,0 +1,27 @@
+{
+  "info": {
+    "name": "E-Bank Agentic AI",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    { "name": "Clients - liste (via Gateway)", "request": { "method": "GET", "url": "http://localhost:8888/api/customers" } },
+    { "name": "Client - par id (via Gateway)", "request": { "method": "GET", "url": "http://localhost:8888/api/customers/1" } },
+    { "name": "Client - creer", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }],
+      "body": { "mode": "raw", "raw": "{\n  \"firstName\": \"Sara\",\n  \"lastName\": \"Idrissi\",\n  \"email\": \"sara.idrissi@gmail.com\"\n}" },
+      "url": "http://localhost:8888/api/customers" } },
+    { "name": "Comptes - liste avec clients (OpenFeign)", "request": { "method": "GET", "url": "http://localhost:8888/api/accounts" } },
+    { "name": "Comptes - d'un client", "request": { "method": "GET", "url": "http://localhost:8888/api/accounts/customer/1" } },
+    { "name": "Compte - creer", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }],
+      "body": { "mode": "raw", "raw": "{\n  \"balance\": 25000,\n  \"currency\": \"MAD\",\n  \"type\": \"SAVING_ACCOUNT\",\n  \"customerId\": 1\n}" },
+      "url": "http://localhost:8888/api/accounts" } },
+    { "name": "Route dynamique - clients", "request": { "method": "GET", "url": "http://localhost:8888/CUSTOMER-SERVICE/api/customers" } },
+    { "name": "Chatbot - liste des clients", "request": { "method": "GET", "url": {
+      "raw": "http://localhost:8085/chat?query=Donne moi la liste des clients&conversationId=postman",
+      "protocol": "http", "host": ["localhost"], "port": "8085", "path": ["chat"],
+      "query": [ { "key": "query", "value": "Donne moi la liste des clients" }, { "key": "conversationId", "value": "postman" } ] } } },
+    { "name": "Chatbot - comptes d'un client", "request": { "method": "GET", "url": {
+      "raw": "http://localhost:8085/chat?query=Quels sont les comptes de Chaimaa Zandar et leur solde total ?&conversationId=postman",
+      "protocol": "http", "host": ["localhost"], "port": "8085", "path": ["chat"],
+      "query": [ { "key": "query", "value": "Quels sont les comptes de Chaimaa Zandar et leur solde total ?" }, { "key": "conversationId", "value": "postman" } ] } } }
+  ]
+}

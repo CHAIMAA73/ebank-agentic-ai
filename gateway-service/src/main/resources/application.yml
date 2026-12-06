@@ -1,0 +1,38 @@
+server:
+  port: 8888
+
+spring:
+  application:
+    name: gateway-service
+  cloud:
+    gateway:
+      server:
+        webflux:
+          # Routes statiques
+          routes:
+            - id: customers
+              uri: lb://customer-service
+              predicates:
+                - Path=/api/customers/**
+            - id: accounts
+              uri: lb://ebank-service
+              predicates:
+                - Path=/api/accounts/**
+            - id: chatbot
+              uri: lb://ebank-chatbot-service
+              predicates:
+                - Path=/chat/**
+# Routes dynamiques (http://localhost:8888/NOM-DU-SERVICE/...) : voir GatewayServiceApplication
+
+eureka:
+  instance:
+    prefer-ip-address: true
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
