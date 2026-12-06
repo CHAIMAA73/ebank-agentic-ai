@@ -48,15 +48,12 @@ Développer une application bancaire basée sur une architecture micro-services 
 
 Chaque micro-service s'enregistre au démarrage dans l'annuaire Eureka, ce qui permet de les appeler par leur nom (`customer-service`, `ebank-service`…) sans connaître leur adresse.
 
-![Figure 1](captures/1-eureka.png)  
-*Figure 1 : Micro-services enregistrés dans l'annuaire Eureka*
-
 ## 4. Customer-service
 
 Gestion des clients (`Customer` : id, prénom, nom, email) avec Spring Data JPA et une base H2. API REST : `GET /api/customers`, `GET /api/customers/{id}`, `GET /api/customers/search?keyword=`, `POST /api/customers`.
 
-![Figure 2](captures/2-swagger-customer.png)  
-*Figure 2 : Documentation et test de l'API customer-service avec Swagger UI*
+![Figure 1](captures/2-swagger-customer.png)  
+*Figure 1 : Documentation et test de l'API customer-service avec Swagger UI*
 
 ## 5. Ebank-service, OpenFeign et Circuit Breaker
 
@@ -70,33 +67,24 @@ public interface CustomerRestClient {
 }
 ```
 
-![Figure 3](captures/3-swagger-ebank.png)  
-*Figure 3 : Documentation et test de l'API ebank-service avec Swagger UI*
+![Figure 2](captures/3-swagger-ebank.png)  
+*Figure 2 : Documentation et test de l'API ebank-service avec Swagger UI*
 
 **Fault tolerance :** avec `spring.cloud.openfeign.circuitbreaker.enabled=true`, chaque appel Feign est protégé par un circuit breaker **Resilience4J**. Si `customer-service` est arrêté, la classe `CustomerRestClientFallback` renvoie un client « Non disponible » au lieu de faire échouer `ebank-service`.
-
-![Figure 4](captures/4-circuit-breaker.png)  
-*Figure 4 : Circuit Breaker — customer-service arrêté, ebank-service répond avec le fallback*
 
 ## 6. Gateway
 
 La Gateway est le point d'entrée unique (port 8888). Elle combine des **routes statiques** (`/api/customers/**` → `lb://customer-service`, `/api/accounts/**` → `lb://ebank-service`) et des **routes dynamiques** générées à partir d'Eureka (`/NOM-DU-SERVICE/**`).
 
-![Figure 5](captures/5-gateway-customers.png)  
-*Figure 5 : Liste des clients via la Gateway*
+![Figure 3](captures/gateway-customers.png)  
+*Figure 3 : Liste des clients via la Gateway*
 
-![Figure 6](captures/6-gateway-accounts.png)  
-*Figure 6 : Comptes bancaires avec leurs clients récupérés par OpenFeign, via la Gateway*
-
-![Figure 7](captures/7-gateway-dynamic.png)  
-*Figure 7 : Accès à customer-service par une route dynamique de la Gateway*
+![Figure 4](captures/gateway-accounts.png)  
+*Figure 4 : Comptes bancaires avec leurs clients récupérés par OpenFeign, via la Gateway*
 
 ## 7. Tests avec Postman
 
-La collection `ebank.postman_collection.json` (à la racine du dépôt) regroupe les requêtes de test : clients, comptes, création, routes dynamiques et chatbot.
-
-![Figure 8](captures/8-postman.png)  
-*Figure 8 : Test des micro-services avec Postman*
+La collection `ebank.postman_collection.json` (à la racine du dépôt) regroupe les requêtes de test : clients, comptes, création, routes dynamiques et chatbot. Elle s'importe dans Postman avec **Import**.
 
 ---
 
@@ -120,37 +108,40 @@ spring.ai.mcp.client.streamable-http.connections.customer-service.url=http://loc
 spring.ai.mcp.client.streamable-http.connections.ebank-service.url=http://localhost:8082/mcp
 ```
 
-L'endpoint `/mcp-tools` affiche les outils découverts par le client MCP.
-
-![Figure 9](captures/9-mcp-tools.png)  
-*Figure 9 : Outils MCP découverts par le client MCP du chatbot*
+L'endpoint `GET /mcp-tools` du chatbot affiche les outils découverts par le client MCP sur les deux serveurs.
 
 ## 10. Agent IA
 
 L'agent `EbankAgent` combine un **LLM** (OpenAI) pour le raisonnement, les **outils MCP** pour agir sur les micro-services et une **mémoire de conversation** (`MessageChatMemoryAdvisor`). Il suit le schéma ReAct : le LLM choisit l'outil à appeler, observe le résultat, puis formule la réponse.
 
-**Test avec un client REST :** `GET http://localhost:8085/chat?query=...`
+---
 
-![Figure 10](captures/10-chatbot-clients.png)  
-*Figure 10 : Le chatbot liste les clients en appelant l'outil MCP de customer-service*
+# Partie 3 : Clients du chatbot
 
-![Figure 11](captures/11-chatbot-comptes.png)  
-*Figure 11 : Le chatbot combine les deux serveurs MCP pour donner les comptes d'un client*
+L'agent IA est accessible par plusieurs clients, qui partagent le même `EbankAgent`.
 
-![Figure 12](captures/12-chatbot-hors-sujet.png)  
-*Figure 12 : Le chatbot refuse une question hors du domaine bancaire*
+## 11. Client REST
 
-## 11. Client Telegram
+Le contrôleur `ChatRestController` expose l'agent en HTTP :
+
+| Endpoint | Rôle |
+|---|---|
+| `GET /chat?query=...&conversationId=...` | Pose une question à l'agent (réponse en texte) |
+| `GET /mcp-tools` | Liste les outils MCP découverts par le client MCP |
+
+Exemple : `http://localhost:8085/chat?query=Donne moi la liste des clients`. Pour répondre, l'agent appelle l'outil MCP `listCustomers` de customer-service. Pour une question sur les comptes d'un client, il combine `searchCustomers` (customer-service) et `getCustomerAccounts` (ebank-service). Ces requêtes figurent aussi dans la collection Postman.
+
+## 12. Client Telegram
 
 La classe `TelegramBot` (bibliothèque TelegramBots, long polling) transmet chaque message reçu à l'agent IA et renvoie sa réponse dans la conversation Telegram. Chaque discussion Telegram a sa propre mémoire de conversation.
 
 ---
 
-## 12. Lancement
+## 13. Lancement
 
 1. Variables d'environnement du chatbot (jamais dans le code) : `OPENAI_API_KEY`, et pour Telegram `TELEGRAM_BOT_TOKEN` avec `telegram.enabled=true`.
 2. Ordre de démarrage : `discovery-service` → `customer-service` → `ebank-service` → `gateway-service` → `ebank-chatbot-service`.
 
-## 13. Conclusion
+## 14. Conclusion
 
 Ce projet met en œuvre une architecture micro-services complète avec Spring Cloud (annuaire Eureka, Gateway, communication OpenFeign, tolérance aux pannes avec Resilience4J) et montre comment un agent IA construit avec Spring AI peut exploiter ces micro-services grâce au protocole MCP, depuis une API REST ou depuis Telegram.
