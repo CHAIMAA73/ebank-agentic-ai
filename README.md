@@ -8,7 +8,7 @@
 
 ## 1. Objectif
 
-Développer une application bancaire basée sur une architecture micro-services (Spring Boot, Spring Cloud) et l'enrichir d'un **agent IA** (Spring AI) capable d'interroger les micro-services grâce au protocole **MCP (Model Context Protocol)**, accessible par une API REST et par **Discord**.
+Développer une application bancaire basée sur une architecture micro-services (Spring Boot, Spring Cloud) et l'enrichir d'un **agent IA** (Spring AI) capable d'interroger les micro-services grâce au protocole **MCP (Model Context Protocol)**, accessible par une API REST, par **Discord** et par **Telegram**.
 
 ## 2. Architecture
 
@@ -179,7 +179,13 @@ Configuration côté Discord : création d'une application sur le portail dével
 
 ## 13. Client Telegram
 
-La classe `TelegramBot` (bibliothèque TelegramBots, long polling) transmet chaque message reçu à l'agent IA et renvoie sa réponse dans la conversation Telegram. Elle s'active avec `TELEGRAM_ENABLED=true` et la variable `TELEGRAM_BOT_TOKEN`.
+La classe `TelegramBot` (bibliothèque **TelegramBots**, mode long polling) transmet chaque message reçu à l'agent IA et renvoie sa réponse dans la conversation Telegram. Chaque discussion Telegram a sa propre mémoire de conversation. Le bot a été créé avec **@BotFather**, qui fournit le token utilisé par l'application.
+
+![Figure 14](captures/11-telegram-clients.png)  
+*Figure 14 : Le chatbot E-Bank répond sur Telegram à une question sur la liste des clients*
+
+![Figure 15](captures/12-telegram-comptes.png)  
+*Figure 15 : Le chatbot E-Bank affiche sur Telegram les comptes d'un client*
  
 ---
 
@@ -198,5 +204,5 @@ La classe `TelegramBot` (bibliothèque TelegramBots, long polling) transmet chaq
 
 ## 15. Conclusion
 
-Ce projet met en œuvre une architecture micro-services complète avec Spring Cloud (annuaire Eureka, Gateway, communication OpenFeign, tolérance aux pannes avec Resilience4J) et montre comment un agent IA construit avec Spring AI peut exploiter ces micro-services grâce au protocole MCP, depuis une API REST ou depuis Discord.
+Ce projet met en œuvre une architecture micro-services complète avec Spring Cloud (annuaire Eureka, Gateway, communication OpenFeign, tolérance aux pannes avec Resilience4J) et montre comment un agent IA construit avec Spring AI peut exploiter ces micro-services grâce au protocole MCP, depuis une API REST, Discord ou Telegram.
  

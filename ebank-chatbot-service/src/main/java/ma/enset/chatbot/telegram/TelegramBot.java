@@ -25,7 +25,8 @@ public class TelegramBot implements LongPollingSingleThreadUpdateConsumer {
 
     public TelegramBot(EbankAgent ebankAgent, @Value("${telegram.bot-token}") String botToken) {
         this.ebankAgent = ebankAgent;
-        this.botToken = botToken;
+        // trim() supprime les espaces eventuels avant et apres le token
+        this.botToken = botToken.trim();
     }
 
     @PostConstruct
