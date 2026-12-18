@@ -15,5 +15,8 @@
         <module>ebank-service</module>
         <module>gateway-service</module>
         <module>ebank-chatbot-service</module>
+        <module>credit-service</module>
+        <module>notification-service</module>
+        <module>notification-service</module>
     </modules>
 </project>

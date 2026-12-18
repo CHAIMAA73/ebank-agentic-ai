@@ -18,10 +18,18 @@ spring:
               uri: lb://ebank-service
               predicates:
                 - Path=/api/accounts/**
+            - id: credits
+              uri: lb://credit-service
+              predicates:
+                - Path=/api/credits/**
             - id: chatbot
               uri: lb://ebank-chatbot-service
               predicates:
                 - Path=/chat/**
+            - id: notifications
+              uri: lb://notification-service
+              predicates:
+                - Path=/api/notifications/**
 # Routes dynamiques (http://localhost:8888/NOM-DU-SERVICE/...) : voir GatewayServiceApplication
 
 eureka:
