@@ -1,4 +1,7 @@
 package ma.enset.creditservice.enums;
 
-public class CreditChannel {
+// Canal par lequel la demande a ete deposee
+public enum CreditChannel {
+    ANGULAR,
+    TELEGRAM
 }

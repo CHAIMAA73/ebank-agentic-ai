@@ -1,4 +1,8 @@
 package ma.enset.creditservice.enums;
 
-public class CreditStatus {
+// Statut d'une demande de credit
+public enum CreditStatus {
+    EN_ATTENTE,
+    ACCEPTEE,
+    REFUSEE
 }
