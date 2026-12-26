@@ -1,0 +1,12 @@
+<header class="topbar">
+  <div class="brand">E-Bank</div>
+  <div class="user">
+    <span class="name">{{ auth.fullName }} ({{ auth.username }})</span>
+    <span class="role">{{ auth.roleLabel }}</span>
+    <button class="btn-outline" (click)="auth.logout()">Se deconnecter</button>
+  </div>
+</header>
+
+<main class="content">
+  <router-outlet />
+</main>
