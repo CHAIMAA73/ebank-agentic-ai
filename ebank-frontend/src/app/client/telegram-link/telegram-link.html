@@ -1,0 +1,39 @@
+<h3>Lier mon compte Telegram</h3>
+<p class="intro">
+  Une fois votre compte lié, vous pouvez déposer une demande de crédit et suivre vos demandes
+  directement depuis le bot Telegram E-Bank.
+</p>
+
+@if (error()) {
+  <div class="alert error">{{ error() }}</div>
+}
+
+@if (status(); as s) {
+  @if (s.linked) {
+    <div class="alert success">
+      <strong>Votre compte Telegram est lié.</strong><br>
+      Liaison effectuée le {{ s.linkedAt | date:'dd/MM/yyyy à HH:mm' }}.
+    </div>
+    <button class="secondary" (click)="unlink()">Supprimer la liaison</button>
+  } @else {
+    @if (s.linkCode) {
+      <div class="code-box">
+        <div>Votre code de liaison :</div>
+        <div class="code">{{ s.linkCode }}</div>
+        <div class="muted">Valable jusqu'à {{ s.codeExpiresAt | date:'HH:mm' }} (10 minutes).</div>
+      </div>
+      <ol>
+        <li>Ouvrez le bot Telegram E-Bank.</li>
+        <li>Envoyez-lui le message : <strong>/lier {{ s.linkCode }}</strong></li>
+        <li>Revenez ici et cliquez sur « Actualiser ».</li>
+      </ol>
+      <div class="actions">
+        <button (click)="load()">Actualiser</button>
+        <button class="secondary" (click)="generate()">Nouveau code</button>
+      </div>
+    } @else {
+      <p>Aucun compte Telegram n'est lié pour le moment.</p>
+      <button (click)="generate()">Générer un code de liaison</button>
+    }
+  }
+}

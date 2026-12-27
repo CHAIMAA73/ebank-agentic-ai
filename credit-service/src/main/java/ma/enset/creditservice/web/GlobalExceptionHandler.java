@@ -2,6 +2,7 @@ package ma.enset.creditservice.web;
 
 import ma.enset.creditservice.exceptions.CreditAlreadyProcessedException;
 import ma.enset.creditservice.exceptions.CreditNotFoundException;
+import ma.enset.creditservice.exceptions.InvalidLinkCodeException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -23,6 +24,11 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(CreditAlreadyProcessedException.class)
     public ResponseEntity<Map<String, String>> alreadyProcessed(CreditAlreadyProcessedException e) {
         return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("error", e.getMessage()));
+    }
+
+    @ExceptionHandler(InvalidLinkCodeException.class)
+    public ResponseEntity<Map<String, String>> invalidLinkCode(InvalidLinkCodeException e) {
+        return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)

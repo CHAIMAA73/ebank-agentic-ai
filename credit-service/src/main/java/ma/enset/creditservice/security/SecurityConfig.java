@@ -33,6 +33,8 @@ public class SecurityConfig {
                         // CLIENT : deposer une demande et consulter les siennes
                         .requestMatchers(HttpMethod.POST, "/api/credits").hasRole("CLIENT")
                         .requestMatchers(HttpMethod.GET, "/api/credits/mine").hasRole("CLIENT")
+                        // CLIENT : liaison de son compte Telegram
+                        .requestMatchers("/api/telegram/**").hasRole("CLIENT")
                         // CONSEILLER : toutes les demandes, decision et tableau de bord
                         .requestMatchers(HttpMethod.GET, "/api/credits", "/api/credits/dashboard").hasRole("CONSEILLER")
                         .requestMatchers(HttpMethod.PUT, "/api/credits/*/accept", "/api/credits/*/reject").hasRole("CONSEILLER")

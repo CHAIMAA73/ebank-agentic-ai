@@ -42,11 +42,12 @@ public class TelegramBot implements LongPollingSingleThreadUpdateConsumer {
         if (!update.hasMessage() || !update.getMessage().hasText()) {
             return;
         }
+        // Le chatId est fourni par Telegram : il identifie le compte lie a E-Bank
         String chatId = update.getMessage().getChatId().toString();
         String question = update.getMessage().getText();
         String answer;
         try {
-            answer = ebankAgent.askAgent(question, "telegram-" + chatId);
+            answer = ebankAgent.askAgentTelegram(question, chatId);
         } catch (Exception e) {
             answer = "Desole, une erreur est survenue : " + e.getMessage();
         }

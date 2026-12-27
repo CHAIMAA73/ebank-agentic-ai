@@ -31,6 +31,14 @@ export interface Dashboard {
   averageDecisionMinutes: number | null;
 }
 
+// Etat de la liaison du compte Telegram
+export interface TelegramLinkStatus {
+  linked: boolean;
+  linkedAt: string | null;
+  linkCode: string | null;
+  codeExpiresAt: string | null;
+}
+
 // Libelle lisible d'un statut
 export function statusLabel(status: string): string {
   switch (status) {

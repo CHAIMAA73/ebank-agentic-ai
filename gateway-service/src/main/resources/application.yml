@@ -29,6 +29,10 @@ spring:
               uri: lb://credit-service
               predicates:
                 - Path=/api/credits/**
+            - id: telegram
+              uri: lb://credit-service
+              predicates:
+                - Path=/api/telegram/**
             - id: notifications
               uri: lb://notification-service
               predicates:
