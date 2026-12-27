@@ -1,2 +1,10 @@
 <h2>Espace conseiller</h2>
-<p>Bienvenue dans votre espace conseiller.</p>
+
+<nav class="tabs">
+  <a routerLink="demandes" routerLinkActive="active">Demandes de crédit</a>
+  <a routerLink="tableau-de-bord" routerLinkActive="active">Tableau de bord</a>
+</nav>
+
+<section class="panel">
+  <router-outlet />
+</section>

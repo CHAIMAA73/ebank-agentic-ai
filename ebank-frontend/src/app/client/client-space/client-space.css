@@ -1,0 +1,15 @@
+.tabs { display: flex; gap: 6px; border-bottom: 2px solid #d8dee9; }
+.tabs a {
+  padding: 10px 18px;
+  text-decoration: none;
+  color: #1f3a5f;
+  border-radius: 8px 8px 0 0;
+  font-weight: 600;
+}
+.tabs a.active { background: #1f3a5f; color: #fff; }
+.panel {
+  background: #fff;
+  padding: 24px;
+  border-radius: 0 0 10px 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}

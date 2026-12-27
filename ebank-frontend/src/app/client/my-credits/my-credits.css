@@ -1,0 +1,7 @@
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 10px; border-bottom: 1px solid #e3e8ef; text-align: left; font-size: 14px; }
+th { background: #f0f3f8; color: #1f3a5f; }
+.badge { padding: 3px 10px; border-radius: 12px; font-size: 13px; font-weight: 600; }
+.EN_ATTENTE { background: #fff4d6; color: #8a6100; }
+.ACCEPTEE { background: #e6f4ea; color: #1e7e34; }
+.REFUSEE { background: #fdecea; color: #b3261e; }

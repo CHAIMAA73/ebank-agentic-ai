@@ -1,0 +1,28 @@
+<h3>Déposer une demande de crédit</h3>
+
+<form class="form" (ngSubmit)="submit()">
+  <label>
+    Montant (MAD)
+    <input type="number" name="amount" [(ngModel)]="amount" min="1000" placeholder="ex : 50000">
+  </label>
+  <label>
+    Durée (mois)
+    <input type="number" name="duration" [(ngModel)]="durationMonths" min="6" max="360" placeholder="ex : 24">
+  </label>
+  <button type="submit" [disabled]="sending()">
+    {{ sending() ? 'Envoi...' : 'Déposer la demande' }}
+  </button>
+</form>
+
+@if (error()) {
+  <div class="alert error">{{ error() }}</div>
+}
+
+@if (created(); as c) {
+  <div class="alert success">
+    <strong>Votre demande a bien été enregistrée.</strong><br>
+    Référence : <strong>{{ c.reference }}</strong><br>
+    Montant : {{ c.amount | number:'1.0-0' }} MAD sur {{ c.durationMonths }} mois<br>
+    Statut : En attente de traitement par un conseiller.
+  </div>
+}

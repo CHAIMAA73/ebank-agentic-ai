@@ -1,0 +1,33 @@
+<h3>Tableau de bord des demandes de crédit</h3>
+
+<div class="filters">
+  <label>Du <input type="date" [(ngModel)]="from" name="from"></label>
+  <label>Au <input type="date" [(ngModel)]="to" name="to"></label>
+  <button (click)="load()">Appliquer</button>
+  <button class="secondary" (click)="reset()">Toute la période</button>
+</div>
+
+@if (data(); as d) {
+  <div class="cards">
+    <div class="card pending">
+      <div class="value">{{ d.pending }}</div>
+      <div class="title">En attente</div>
+    </div>
+    <div class="card accepted">
+      <div class="value">{{ d.accepted }}</div>
+      <div class="title">Acceptées</div>
+    </div>
+    <div class="card rejected">
+      <div class="value">{{ d.rejected }}</div>
+      <div class="title">Refusées</div>
+    </div>
+    <div class="card total">
+      <div class="value">{{ d.total }}</div>
+      <div class="title">Total</div>
+    </div>
+    <div class="card delay">
+      <div class="value">{{ formatDelay(d.averageDecisionMinutes) }}</div>
+      <div class="title">Délai moyen de décision</div>
+    </div>
+  </div>
+}

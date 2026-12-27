@@ -1,2 +1,11 @@
 <h2>Espace client</h2>
-<p>Bienvenue dans votre espace client.</p>
+
+<nav class="tabs">
+  <a routerLink="nouvelle-demande" routerLinkActive="active">Nouvelle demande</a>
+  <a routerLink="mes-demandes" routerLinkActive="active">Mes demandes</a>
+  <a routerLink="notifications" routerLinkActive="active">Mes notifications</a>
+</nav>
+
+<section class="panel">
+  <router-outlet />
+</section>

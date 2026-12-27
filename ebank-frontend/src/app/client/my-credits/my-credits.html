@@ -1,0 +1,27 @@
+<h3>Mes demandes de crédit</h3>
+
+@if (credits().length === 0) {
+  <p>Vous n'avez encore déposé aucune demande.</p>
+} @else {
+  <table>
+    <thead>
+    <tr>
+      <th>Référence</th><th>Montant</th><th>Durée</th><th>Canal</th>
+      <th>Statut</th><th>Déposée le</th><th>Motif</th>
+    </tr>
+    </thead>
+    <tbody>
+      @for (c of credits(); track c.id) {
+        <tr>
+          <td>{{ c.reference }}</td>
+          <td>{{ c.amount | number:'1.0-0' }} MAD</td>
+          <td>{{ c.durationMonths }} mois</td>
+          <td>{{ c.channel }}</td>
+          <td><span class="badge" [class]="c.status">{{ label(c.status) }}</span></td>
+          <td>{{ c.createdAt | date:'dd/MM/yyyy HH:mm' }}</td>
+          <td>{{ c.decisionReason ?? '—' }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+}

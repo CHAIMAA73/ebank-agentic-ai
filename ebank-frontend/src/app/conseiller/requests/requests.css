@@ -1,0 +1,35 @@
+.filters { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+.filters input[type="date"] { padding: 6px; border: 1px solid #c7d0dc; border-radius: 6px; }
+.check { display: flex; align-items: center; gap: 6px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 10px; border-bottom: 1px solid #e3e8ef; text-align: left; font-size: 14px; }
+th { background: #f0f3f8; color: #1f3a5f; }
+button {
+  background: #1f3a5f;
+  color: #fff;
+  border: none;
+  padding: 7px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+button.secondary { background: #e3e8ef; color: #1f3a5f; }
+button.accept { background: #1e7e34; }
+button.reject { background: #b3261e; }
+.badge { padding: 3px 10px; border-radius: 12px; font-size: 13px; font-weight: 600; }
+.EN_ATTENTE { background: #fff4d6; color: #8a6100; }
+.ACCEPTEE { background: #e6f4ea; color: #1e7e34; }
+.REFUSEE { background: #fdecea; color: #b3261e; }
+.muted { color: #6b7685; font-size: 13px; }
+.decision {
+  margin-top: 20px;
+  padding: 18px;
+  border: 2px solid #1f3a5f;
+  border-radius: 10px;
+  background: #f6f9ff;
+}
+.decision label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; }
+textarea { padding: 8px; border: 1px solid #c7d0dc; border-radius: 6px; font-family: inherit; }
+.actions { display: flex; gap: 10px; margin-top: 12px; }
+.alert { margin: 12px 0; padding: 12px; border-radius: 8px; }
+.success { background: #e6f4ea; border: 1px solid #34a853; }
+.error { background: #fdecea; border: 1px solid #d93025; }

@@ -1,0 +1,21 @@
+.notif {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px;
+  border: 1px solid #e3e8ef;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+.unread { border-left: 5px solid #1f3a5f; background: #f6f9ff; }
+.msg { font-weight: 600; }
+.date { color: #6b7685; font-size: 13px; margin-top: 4px; }
+button {
+  background: #1f3a5f;
+  color: #fff;
+  border: none;
+  padding: 7px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.read { color: #1e7e34; font-weight: 600; }

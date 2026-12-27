@@ -1,0 +1,19 @@
+<h3>Mes notifications</h3>
+
+@if (notifications().length === 0) {
+  <p>Aucune notification pour le moment.</p>
+}
+
+@for (n of notifications(); track n.id) {
+  <div class="notif" [class.unread]="!n.read">
+    <div>
+      <div class="msg">{{ n.message }}</div>
+      <div class="date">{{ n.createdAt | date:'dd/MM/yyyy HH:mm' }}</div>
+    </div>
+    @if (!n.read) {
+      <button (click)="markAsRead(n)">Marquer comme lue</button>
+    } @else {
+      <span class="read">Lue</span>
+    }
+  </div>
+}
